@@ -94,4 +94,25 @@ document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',(
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
+<!-- Optional analytics, loaded only after consent -->
+<script>
+(function(){
+const id='G-FVQZ0JL24K', key='celiacally-analytics-consent';
+let choice=null, started=false;
+try{choice=localStorage.getItem(key)}catch(e){}
+function start(){if(started)return;started=true;window['ga-disable-'+id]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});gtag('event','page_view',{page_location:location.origin+location.pathname,page_title:'Celiacally',page_referrer:''});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);}
+function init(){
+const panel=document.createElement('section');panel.setAttribute('aria-label','Analytics preferences / Préférences analytiques');panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:540px;z-index:99999;background:#faf7ef;color:#25382b;border:1px solid #879b83;border-radius:14px;padding:16px;box-shadow:0 4px 24px #0002;font:15px/1.5 system-ui;box-sizing:border-box';
+const msg=document.createElement('p');msg.style.margin='0 0 12px';panel.appendChild(msg);
+const accept=document.createElement('button'),decline=document.createElement('button'),settings=document.createElement('button');
+for(const b of [accept,decline]){b.type='button';b.style.cssText='background:#e4ebdf;color:#25382b;border:1px solid #879b83;border-radius:8px;padding:9px 14px;margin:4px;cursor:pointer;font:inherit';panel.appendChild(b)}
+settings.type='button';settings.style.cssText='display:block;margin:12px auto;padding:8px;background:transparent;border:1px solid currentColor;border-radius:6px;color:inherit;cursor:pointer;font:inherit';
+function translate(){const fr=document.documentElement.lang.startsWith('fr');msg.textContent=fr?'Avec votre accord, Google Analytics utilise des témoins pour mesurer les visites. Des données de navigation peuvent être traitées hors du Québec. Vous pouvez refuser ou modifier votre choix à tout moment. Contact : hello@celiacally.com.':'With your permission, Google Analytics uses cookies to measure visits. Browsing data may be processed outside Quebec. You can decline or change your choice at any time. Contact: hello@celiacally.com.';accept.textContent=fr?'Accepter':'Accept';decline.textContent=fr?'Refuser':'Decline';settings.textContent=fr?'Préférences de confidentialité':'Privacy preferences';}
+function choose(v){choice=v;try{localStorage.setItem(key,v)}catch(e){}panel.hidden=true;if(v==='yes'){start()}else{window['ga-disable-'+id]=true;for(const c of document.cookie.split(';')){const n=c.split('=')[0].trim();if(/^_ga(?:_|$)/.test(n)){for(const domain of ['', '; domain='+location.hostname,'; domain=.celiacally.com'])document.cookie=n+'=; Max-Age=0; path=/'+domain;}}if(started)location.reload();}}
+accept.onclick=()=>choose('yes');decline.onclick=()=>choose('no');settings.onclick=()=>{panel.hidden=false;accept.focus()};document.body.appendChild(panel);(document.querySelector('footer')||document.body).appendChild(settings);translate();new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});panel.hidden=choice==='yes'||choice==='no';if(choice==='yes')start();
+document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(choice!=='yes'||!started||!a)return;try{const u=new URL(a.href);if(u.protocol==='https:'&&u.origin!==location.origin&&/payhip\.com$/i.test(u.hostname))gtag('event','shop_outbound_click',{link_domain:u.hostname,page_location:location.origin+location.pathname,page_title:'Celiacally'});}catch(e){}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body></html>
