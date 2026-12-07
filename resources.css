@@ -11,7 +11,6 @@
 .guide-card:nth-child(even) { background: var(--pale); }
 .guide-card h3, .download-item h4 { margin: 0 0 .4rem; }
 .guide-card p { margin: 0 0 .65rem; }
-.source-link { color: var(--sage-dark); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
 .source-links { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: 1rem; }
 .quiz-panel { background: var(--pale); border-radius: 1.25rem; padding: clamp(1.1rem, 4vw, 2.5rem); }
 .quiz-panel details { margin: .6rem 0; background: var(--paper); }
@@ -20,7 +19,6 @@
 .download-item { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: 1rem 0; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
 .download-item p { margin: 0; }
 .download-item .actions { margin: 0; flex-shrink: 0; flex-wrap: wrap; }
-.download-item .btn { font-size: .9rem; padding: .5rem .85rem; }
 :where(.guide-jumps, .guide-section, .downloads) :focus-visible { outline: 2px solid var(--sage-dark); outline-offset: 3px; }
 @media (max-width: 800px) {
   .guide-jumps .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -30,3 +28,67 @@
   .guide-grid, .guide-jumps .guide-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Links share the treatment used by the follow-up guide button. */
+a[href]:not(.brand) {
+  display: inline-flex;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--sage-dark);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .2s ease;
+}
+a[href]:not(.brand):hover {
+  background: #2e402c;
+  color: #fff;
+  transform: none;
+}
+a.brand {
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 5px 14px 5px 5px;
+  background: var(--sage-dark);
+}
+a.brand:hover { background: #2e402c; }
+a.brand .brand-name, a.brand .brand-tagline { color: #fff; }
+.footer a[href] { border-color: #97a793; }
+a[href]:focus-visible { outline: 2px solid var(--sage-dark); outline-offset: 3px; }
+.footer a[href]:focus-visible { outline-color: var(--cream); }
+
+.navlinks, .footer-links { gap: .5rem; }
+.navlinks a[href]:not(.brand), .footer-links a[href]:not(.brand) { padding: 8px 13px; }
+.navlinks a[href]:not(.brand) { white-space: nowrap; }
+.download-item .actions { max-width: 100%; }
+
+@media (max-width: 960px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+  }
+  .navlinks.open { display: flex; }
+  .menu { display: block; }
+}
+@media (max-width: 520px) {
+  .nav { gap: .5rem; }
+  .navlinks { top: 68px; }
+}
