@@ -1,0 +1,32 @@
+/* Celiac guides and the free download library */
+.guide-jumps, .guide-section, .downloads { scroll-margin-top: 6rem; }
+.guide-jumps { padding-top: 3.5rem; padding-bottom: 1rem; }
+.guide-jumps h2, .guide-section h2, .downloads h2 { margin: 0 0 .6rem; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.guide-jumps .guide-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.25rem; }
+.guide-jumps .btn { justify-content: center; text-align: center; }
+.guide-section { padding: 2.25rem 0; }
+.guide-section .section-lead, .downloads .section-lead { max-width: 45rem; margin: 0 0 1.4rem; color: var(--ink); }
+.guide-card { padding: 1.5rem; background: var(--cream); border-radius: 1rem; border: 1px solid var(--line); }
+.guide-card:nth-child(even) { background: var(--pale); }
+.guide-card h3, .download-item h4 { margin: 0 0 .4rem; }
+.guide-card p { margin: 0 0 .65rem; }
+.source-link { color: var(--sage-dark); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.source-links { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: 1rem; }
+.quiz-panel { background: var(--pale); border-radius: 1.25rem; padding: clamp(1.1rem, 4vw, 2.5rem); }
+.quiz-panel details { margin: .6rem 0; background: var(--paper); }
+.downloads { background: var(--cream); margin-top: 1.5rem; padding: 3.25rem 0; }
+.download-group { padding: 1rem 0; }
+.download-item { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding: 1rem 0; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+.download-item p { margin: 0; }
+.download-item .actions { margin: 0; flex-shrink: 0; flex-wrap: wrap; }
+.download-item .btn { font-size: .9rem; padding: .5rem .85rem; }
+:where(.guide-jumps, .guide-section, .downloads) :focus-visible { outline: 2px solid var(--sage-dark); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .guide-jumps .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .download-item { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .guide-grid, .guide-jumps .guide-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
